@@ -85,7 +85,7 @@ chenwei791129/hermes-usage-hook/plugin
 
 Always include `/plugin`: Hermes does not automatically select the plugin
 subdirectory. Omitting it installs the **whole repository**, including tests
-and specs. If you previously installed without the subdirectory, remove that
+and development docs. If you previously installed without the subdirectory, remove that
 installation and reinstall with the identifier above.
 
 This path installs the default branch's latest commit, not the latest release.
@@ -123,6 +123,12 @@ footer is skipped:
 
 See [`plugin/after-install.md`](plugin/after-install.md) for the full setup
 notes, including optional Codex auto reset.
+
+## Development documentation
+
+- [Domain vocabulary](CONTEXT.md)
+- [Current behavior and known limitations](docs/behavior.md)
+- [Architecture decision index](AGENTS.md#文件分工)
 
 ## License
 

@@ -909,10 +909,9 @@ def test_manifest_declares_exactly_two_supported_hooks():
     assert "requires_env" not in manifest
 
 
-# Auto-reset documentation is split across three files by audience: the
-# post-install notice carries what an operator must decide before enabling it,
-# AGENTS.md carries the architecture and operational detail, and README.md only
-# points at the notice. Each file is asserted in the language it is written in.
+# The post-install notice carries operator decisions; docs/behavior.md carries
+# the operational contract, with AGENTS.md linking to it. README.md points at
+# the setup notice. Each file is asserted in the language it is written in.
 
 
 def test_after_install_documents_autoreset_optin():
@@ -938,29 +937,32 @@ def test_after_install_documents_show_model_optin():
     assert "plugins.entries.hermes-usage-hook.footer.show_model" in notice
 
 
-def test_agents_doc_documents_autoreset_internals():
+def test_behavior_doc_documents_autoreset_internals_and_agents_links_to_it():
     agents = Path("AGENTS.md").read_text()
+    assert "(docs/behavior.md)" in agents
+    behavior = Path("docs/behavior.md").read_text()
     required = [
         "CODEX_ENABLE_AUTORESET",
         "CODEX_AUTORESET_THRESHOLD",
-        "env → plugin config → 預設值",
-        "plugins.entries.<plugin_id>",
+        "explicit environment value → plugin config → defaults",
+        "plugins.entries.hermes-usage-hook.auto_reset",
         "load_config()",
         "1..99",
         "/usage reset",
         "weekly remaining",
-        "最早到期",
-        "冪等",
-        "ChatGPT 內部非公開 backend API",
-        "OAuth 憑證不屬於 plugin config",
+        "earliest valid timezone-aware expiry",
+        "retain these identifiers for retry",
+        "ChatGPT backend APIs are internal",
+        "Credentials are not plugin configuration",
         "autoreset-notices.json",
         "autoreset-notices.lock/",
-        "同一次 coordinator-locked 原子寫入",
-        "五分鐘抑制窗",
+        "one coordinator-locked atomic write",
+        "clear pending, save session notice",
+        "five-minute success cooldown",
         "Codex auto reset | weekly 0% → 100% | reset credits 3 → 2",
     ]
     for needle in required:
-        assert needle in agents
+        assert needle in behavior
 
 
 def test_readme_points_to_after_install():
